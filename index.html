@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY BRAIN</title>
+<style>
+body {
+ background:#101027;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+ padding:15px;
+}
+.box {
+ background:#25254a;
+ padding:20px;
+ border-radius:20px;
+ margin-top:35px;
+}
+h1 {color:#00e5ff;}
+button {
+ display:block;
+ width:100%;
+ padding:15px;
+ margin:12px 0;
+ border:0;
+ border-radius:12px;
+ background:#713cff;
+ color:white;
+ font-size:18px;
+}
+#result {font-size:20px;}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🧠 MY BRAIN</h1>
+<h3>Test Your Brain!</h3>
+<p id="number">Question 1</p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<h3 id="result">Choose Your Answer</h3>
+<p>Score: <span id="score">0</span></p>
+<button onclick="next()">Next Question ➜</button>
+</div>
+
+<script>
+let questions = [
+ {q:"What is 10 + 10?", a:[20,30,15], c:20},
+ {q:"What is 5 × 5?", a:[10,25,30], c:25},
+ {q:"What is 100 - 40?", a:[50,60,70], c:60},
+ {q:"What is 12 + 8?", a:[18,20,25], c:20},
+ {q:"What is 9 × 3?", a:[27,21,18], c:27}
+];
+
+let index=0;
+let score=0;
+let done=false;
+
+function showQuestion(){
+ let q=questions[index];
+ document.getElementById("number").innerText=
+ "Question "+(index+1);
+ document.getElementById("question").innerText=q.q;
+ document.getElementById("result").innerText="Choose Your Answer";
+ let area=document.getElementById("options");
+ area.innerHTML="";
+ q.a.forEach(function(n){
+  let b=document.createElement("button");
+  b.innerText=n;
+  b.onclick=function(){check(n,b);};
+  area.appendChild(b);
+ });
+ done=false;
+}
+
+function check(n,b){
+ if(done)return;
+ done=true;
+ if(n===questions[index].c){
+  score++;
+  document.getElementById("result").innerText="✅ Correct Answer!";
+ }else{
+  document.getElementById("result").innerText="❌ Wrong Answer!";
+ }
+ document.getElementById("score").innerText=score;
+}
+
+function next(){
+ if(index<questions.length-1){
+  index++;
+  showQuestion();
+ }else{
+  document.getElementById("question").innerText="Game Over!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("result").innerText=
+  "Your Final Score: "+score+" / "+questions.length;
+ }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
